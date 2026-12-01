@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b72d2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="logolol.png">
+<link rel="stylesheet" href="style.css">
+<style>
+@media (display-mode: standalone) {
+  html:root { background-color: #b72d2c; }
+}
+</style>
+<title>Wells Fargo | Account Summary</title>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+<symbol id="home-icon" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9h-3v10h-5v-7h-4v7H5V11z"/></symbol>
+<symbol id="transfer-icon" viewBox="0 0 24 24"><path d="M9 6h11m-3-3 3 3-3 3M15 18H4m3-3-3 3 3 3M4 11h9m2 2h5"/></symbol>
+<symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+<symbol id="card-icon" viewBox="0 0 24 24"><path d="M2 3h20M5 3v17h14V3M9 7h6v6H9zM10 16h4"/></symbol>
+<symbol id="send-icon" viewBox="0 0 24 24"><path d="M2 8h7M0 12h8M3 16h6M16 2v20m4-15h-6a2.5 2.5 0 0 0 0 5h3a2.5 2.5 0 0 1 0 5h-6m9-15 3 3-3 3"/></symbol>
+<symbol id="deposit-icon" viewBox="0 0 24 24"><path d="M2 3l4 4m16-4-4 4M2 21l4-4m16 4-4-4M5 6h14v12H5zM8 9h8v6H8z"/></symbol>
+<symbol id="college-icon" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v5l7 3 7-3v-5M3 10v7"/></symbol>
+</svg>
+<div class="screen">
+<header><b>WELLS FARGO</b></header>
+<main>
+<div class="account-filter">
+<select aria-label="Account group">
+<option value="all">Business and Personal Accounts</option>
+<option value="business">Business Accounts</option>
+<option value="personal">Personal Accounts</option>
+</select>
+</div>
+<section aria-label="Accounts" id="accounts">
+<article class="account cash" data-group="business">
+<h2>BUSINESS CHECKING</h2><small>...1830</small>
+<div class="balance"><strong>$250,221.40</strong><small>Available balance</small></div>
+<button class="more" data-panel="Business Checking" aria-label="Business Checking options">⋮</button>
+</article>
+<article class="account savings" data-group="business">
+<h2>BUSINESS MARKET RATE<br>SAVINGS</h2><small>...2286</small>
+<div class="balance"><strong>$822,250.08</strong><small>Available balance</small></div>
+<button class="more" data-panel="Business Market Rate Savings" aria-label="Savings options">⋮</button>
+</article>
+<article class="account checking" data-group="personal">
+<h2>CHECKING</h2><small>...3813</small>
+<div class="balance"><strong>$2,844,824.33</strong><small>Available balance</small></div>
+<button class="more" data-panel="Checking" aria-label="Checking options">⋮</button>
+</article>
+<button class="banner" data-panel="Bonus offer"><svg><use href="#transfer-icon"/></svg>Earn $300 or 30K bonus points</button>
+<article class="account crown" data-group="personal">
+<h2>Crown Classic</h2><small>...4944</small>
+<div class="balance"><strong>$250,844.57</strong><small>Available balance</small></div>
+<button class="more" data-panel="Crown Classic" aria-label="Crown Classic options">⋮</button>
+</article>
+</section>
+<nav aria-label="Navigation">
+<button id="accounts-tab" aria-current="page"><svg class="home"><use href="#home-icon"/></svg>Accounts</button>
+<button data-panel="Transfer"><svg><use href="#send-icon"/></svg>Transfer</button>
+<button data-panel="Zelle®"><svg><use href="#transfer-icon"/></svg>Zelle®</button>
+<button data-panel="Deposit"><svg><use href="#deposit-icon"/></svg>Deposit</button>
+<button data-panel="Menu"><svg><use href="#menu-icon"/></svg>Menu</button>
+</nav>
+</main>
+</div>
+<dialog id="panel" aria-labelledby="panel-title">
+<h2 id="panel-title"></h2><p id="panel-copy"></p>
+<button id="customize-button" hidden>Customize</button>
+<button id="install" hidden>Install app</button>
+<form method="dialog"><button>Done</button></form>
+</dialog>
+<dialog id="customize" aria-labelledby="customize-title">
+<h2 id="customize-title">Customize dashboard</h2>
+<form id="customize-form">
+<div id="settings-fields"></div>
+<div class="controls">
+<button type="submit">Save changes</button>
+<button type="button" id="cancel-customize">Cancel</button>
+<button type="button" id="reset-customize">Restore defaults</button>
+</div>
+<p id="settings-status" role="status"></p>
+</form>
+</dialog>
+<script src="app.js" defer></script>
+<script src="customize.js" defer></script>
+</body>
+</html>
